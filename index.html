@@ -2,9 +2,18 @@
 W/u W/ei W/orld
 </title>
 
-<video autoplay muted loop id="myVideo">
-  <source src="Background-lo.mov" type="video/mp4">
-</video>
+<div class="video-wrapper">
+  <video playsinline autoplay muted loop poster="cake.jpg">
+    <source src="my-css-video-background.webm" type="video/webm">
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- This will be positioned on top of our video background -->
+  <div class="header">
+    <img src="https://raw.githubusercontent.com/wuweiworld/www/main/SIGIL-WWW-red-trans.png" style="position:fixed center;">
+  </div>
+</div>
+
 
 <link rel="icon" href="https://raw.githubusercontent.com/wuweiworld/www/main/favicon.ico">
 <style>
@@ -47,13 +56,26 @@ img {
   }
 }
 /*  <img src="https://user-images.githubusercontent.com/58711270/116326674-dc124b80-a779-11eb-9aa6-a6579f0f68ea.jpg" class="rotate">  */
-/* Style the video: 100% width and height to cover the entire window */
-#myVideo {
-  position: fixed;
-  right: 0;
-  bottom: 0;
-  min-width: 100%;
-  min-height: 100%;
+
+  video {
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+
+}
+.video-wrapper {
+  border: 2px solid #000;
+  width: 300px;
+  height: 300px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 </style>
